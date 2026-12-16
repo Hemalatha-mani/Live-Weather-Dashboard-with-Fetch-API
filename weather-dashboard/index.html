@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyline – Live Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="clear-day">
+  <main class="app">
+    <header class="top">
+      <h1 class="brand">Skyline</h1>
+
+      <form id="search-form" class="search" novalidate>
+        <label for="city-input" class="visually-hidden">City name</label>
+        <input id="city-input" name="city" type="search" placeholder="Search for a city, e.g. Chennai"
+               autocomplete="off" aria-describedby="form-error" maxlength="60">
+        <button type="submit" class="btn btn--primary">Search</button>
+        <button type="button" id="locate-btn" class="btn btn--ghost" title="Use my location">Use my location</button>
+      </form>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+
+      <div class="meta-row">
+        <div id="recent" class="chips" aria-label="Recent searches"></div>
+        <div class="unit" role="group" aria-label="Temperature unit">
+          <button type="button" class="unit__btn is-active" data-unit="C" aria-pressed="true">°C</button>
+          <button type="button" class="unit__btn" data-unit="F" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Everything below is injected by js/app.js -->
+    <section id="results" aria-live="polite"></section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
